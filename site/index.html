@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="按文字、代码、办公、多模态和成本查询最新 Arena 模型榜单。">
+  <title>AI 模型场景排行榜</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./data/leaderboards.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="wordmark" href="./index.html"><span aria-hidden="true">AI</span> MODEL FIELD GUIDE</a>
+      <a class="method-link" href="#method">来源与口径 <span aria-hidden="true">↓</span></a>
+    </header>
+    <main>
+      <div class="heading">
+        <h1>AI 模型场景排行榜</h1>
+        <div class="stamp"><span>站点刷新时间 · 北京时间</span><time id="updated">读取中</time></div>
+      </div>
+      <div class="controls">
+        <div class="filters" role="group" aria-label="场景筛选">
+          <button type="button" data-group="all" aria-pressed="true">全部</button>
+          <button type="button" data-group="language" aria-pressed="false">文字与任务</button>
+          <button type="button" data-group="multimodal" aria-pressed="false">多模态</button>
+          <button type="button" data-group="efficiency" aria-pressed="false">成本与部署</button>
+        </div>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="搜索模型、厂商或场景" placeholder="搜索模型、厂商或场景"></label>
+      </div>
+      <p id="result" class="result" role="status">正在读取榜单…</p>
+      <section class="grid" id="rankings" aria-label="各场景排行榜"></section>
+      <noscript><p class="empty">请启用 JavaScript 查看榜单。</p></noscript>
+      <section class="method" id="method">
+        <h2>来源与口径</h2>
+        <p>本站每天约 10:23（北京时间）检查 Arena 公开数据，也可由维护者手动刷新。每张卡片标出上游发布日期。新模型进入对应榜单后，才会随上游数据出现在本站。</p>
+        <p>名次沿用 Arena 数据集。成本卡按正值单任务成本中位数升序排列，开放权重卡按许可字段筛选后重新编号。Elo、代理指数和费用各自独立。</p>
+        <div class="sources">
+          <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener">Arena 数据集 ↗</a>
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">数据许可 CC BY 4.0 ↗</a>
+          <a href="https://artificialanalysis.ai/leaderboards/models/" target="_blank" rel="noopener">Artificial Analysis 综合与速度原榜 ↗</a>
+          <a href="https://www.superclueai.com/static/classification10.html" target="_blank" rel="noopener">SuperCLUE 中文原榜 ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer>MODEL FIELD GUIDE <span>数据来源为各评测发布方</span></footer>
+  </div>
+</body>
+</html>
